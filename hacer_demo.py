@@ -77,6 +77,13 @@ DEMO_CSS = """
 .demo-nota{flex-basis:100%;margin:0;font-size:.8rem}
 .demo-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.6);z-index:20;max-width:90vw;font-weight:600}
 [data-imprimir]{display:none}
+.demo-botones{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:760px){
+  .demo-barra{padding:8px 12px 10px}
+  .demo-botones{flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .demo-botones button{white-space:nowrap;flex:none}
+  .demo-nota{font-size:.75rem}
+}
 """
 
 DEMO_JS = """
@@ -132,8 +139,8 @@ html = """<!DOCTYPE html>
 <title>VR2 Rentas — demostración</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>{css}{demo_css}</style></head><body>
-<div class="demo-barra"><b>Demostración de VR2 Rentas</b>{botones}
-<p class="demo-nota">Son las pantallas reales del sistema con datos de ejemplo. Aquí los formularios no envían ni guardan nada; puedes probar la firma en "Lo que firma el cliente".</p></div>
+<div class="demo-barra"><b>Demostración de VR2 Rentas</b><div class="demo-botones">{botones}</div>
+<p class="demo-nota">Pantallas reales con datos de ejemplo. Los formularios no guardan nada; prueba la firma en "Lo que firma el cliente".</p></div>
 {secciones}
 <script>{js}</script><script>{demo_js}</script></body></html>""".format(
     css=leer("static", "style.css"), demo_css=DEMO_CSS, botones=botones, secciones=incrustar_svg(secciones),

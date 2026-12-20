@@ -83,7 +83,17 @@ details summary { cursor:pointer; font-weight:600; }
 .acordeon { background:var(--caja); border:1px solid var(--linea); border-radius:12px; padding:14px 18px; margin:12px 0; } .acordeon summary { display:flex; align-items:center; gap:12px; } .acordeon summary img { width:64px; height:44px; object-fit:cover; border-radius:6px; background:#fff; } .acordeon .caja { border:0; padding:0; }
 .panel h1 { font-size:2rem; } .panel h2 { font-size:1.4rem; margin-top:28px; } .panel h3 { margin-top:22px; }
 
-@media (max-width:760px) { .nav nav { display:none; } .cont { padding:36px 16px; } .hoja { padding:18px; } }
+@media (max-width:760px) {
+  .cont { padding:36px 16px; }
+  .nav-in { flex-wrap:wrap; gap:8px 12px; padding-block:10px 0; }
+  .nav-in .marca { flex:1; } .nav-in .btn { padding:9px 14px; font-size:.85rem; }
+  .nav nav, .pnav nav { order:3; flex:0 0 100%; flex-wrap:nowrap; overflow-x:auto; gap:18px; padding:8px 0 10px; scrollbar-width:none; }
+  .nav nav a, .pnav nav a { white-space:nowrap; }
+  .pnav { position:static; gap:6px 12px; padding:10px 16px 0; } .pnav .marca { flex:1; }
+  .pmain { padding:20px 16px 80px; }
+  .hoja { padding:18px; } .hoja header { flex-wrap:wrap; } .hoja h2 { font-size:1.5rem; white-space:nowrap; }
+  .wa { padding:10px 16px; font-size:.9rem; right:12px; bottom:12px; }
+}
 @media print { body { background:#fff; } .nav, .pnav, .wa, .caja, .btn, .aviso, .marca, form, details, .pmain > p, .pmain > h1 { display:none !important; } .hoja { padding:0; } }
 
 .demo-barra{background:#e8a917;color:#111;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.9rem}
@@ -93,9 +103,16 @@ details summary { cursor:pointer; font-weight:600; }
 .demo-nota{flex-basis:100%;margin:0;font-size:.8rem}
 .demo-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.6);z-index:20;max-width:90vw;font-weight:600}
 [data-imprimir]{display:none}
+.demo-botones{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:760px){
+  .demo-barra{padding:8px 12px 10px}
+  .demo-botones{flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .demo-botones button{white-space:nowrap;flex:none}
+  .demo-nota{font-size:.75rem}
+}
 </style></head><body>
-<div class="demo-barra"><b>Demostración de VR2 Rentas</b><button type="button" data-ver="publica">Página pública</button><button type="button" data-ver="cliente">Lo que firma el cliente</button><button type="button" data-ver="solicitudes">Panel: solicitudes</button><button type="button" data-ver="solicitud">Panel: una solicitud</button><button type="button" data-ver="documento">Panel: armar la proforma</button>
-<p class="demo-nota">Son las pantallas reales del sistema con datos de ejemplo. Aquí los formularios no envían ni guardan nada; puedes probar la firma en "Lo que firma el cliente".</p></div>
+<div class="demo-barra"><b>Demostración de VR2 Rentas</b><div class="demo-botones"><button type="button" data-ver="publica">Página pública</button><button type="button" data-ver="cliente">Lo que firma el cliente</button><button type="button" data-ver="solicitudes">Panel: solicitudes</button><button type="button" data-ver="solicitud">Panel: una solicitud</button><button type="button" data-ver="documento">Panel: armar la proforma</button></div>
+<p class="demo-nota">Pantallas reales con datos de ejemplo. Los formularios no guardan nada; prueba la firma en "Lo que firma el cliente".</p></div>
 <section class="vista publica" data-vista="publica" hidden>
 <header class="nav"><div class="cont nav-in">
   <a class="marca" href="#inicio">VR2 Rentas</a>
