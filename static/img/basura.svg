@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Foto de retiro de basura pendiente">
+<rect width="800" height="500" fill="#eceae4"/>
+<g fill="none" stroke="#8a8880" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M130 300h470v-130H130zM600 300h90M130 200l-30-40"/>
+<path d="M190 170v-40h80v40M300 170l30-60h70l20 60M450 170v-70h90v70"/>
+<circle cx="250" cy="330" r="34"/><circle cx="480" cy="330" r="34"/></g>
+<text x="400" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#6b6962">Foto del servicio — súbela desde el panel</text>
+</svg>

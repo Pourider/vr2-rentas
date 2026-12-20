@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Foto del vehículo pendiente">
+<rect width="800" height="500" fill="#eceae4"/>
+<g fill="none" stroke="#8a8880" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 300h-30a20 20 0 0 1-20-20v-30a30 30 0 0 1 24-29l96-21 60-56a40 40 0 0 1 27-11h150a40 40 0 0 1 30 14l48 55 96 18a30 30 0 0 1 24 29v31a20 20 0 0 1-20 20h-25"/>
+<path d="M270 300h250M232 200h300"/><circle cx="210" cy="302" r="42"/><circle cx="580" cy="302" r="42"/></g>
+<text x="400" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#6b6962">Foto del vehículo — súbela desde el panel</text>
+</svg>
