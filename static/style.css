@@ -1,0 +1,82 @@
+/* VR2 Rentas */
+:root { --fondo:#0c0c0d; --caja:#17181a; --linea:#2a2c30; --texto:#f3f1ea; --suave:#a9a8a2; --oro:#e8a917; --ok:#2faa5e; --mal:#d9534f; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:80px; }
+body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.55 Barlow, "Segoe UI", Arial, sans-serif; }
+img { max-width:100%; display:block; }
+a { color:var(--oro); }
+h1,h2,h3,h4 { font-family:"Barlow Condensed", "Arial Narrow", Arial, sans-serif; text-transform:uppercase; line-height:1.05; margin:0 0 .4em; letter-spacing:.01em; }
+h1 { font-size:clamp(2.2rem, 6vw, 4rem); } h2 { font-size:clamp(1.7rem, 4vw, 2.4rem); } h3 { font-size:1.3rem; } h4 { font-size:1rem; }
+.cont { max-width:1100px; margin:0 auto; padding:48px 20px; }
+.angosto { max-width:780px; } .centro { text-align:center; justify-content:center; }
+.suave { color:var(--suave); } .lead { font-size:1.15rem; color:#d6d4cc; max-width:640px; } .centro .lead { margin-inline:auto; }
+.sobre { font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--suave); margin:0 0 6px; font-weight:600; }
+.pastilla { display:inline-block; background:var(--oro); color:#111; font-weight:600; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; padding:6px 14px; border-radius:99px; margin-bottom:18px; }
+.fila { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:16px 0; } .fila form { display:flex; gap:12px; flex-wrap:wrap; margin:0; } .entre { justify-content:space-between; }
+.btn { display:inline-block; background:var(--oro); color:#111; font:600 .95rem Barlow, Arial, sans-serif; padding:13px 22px; border-radius:8px; border:1px solid var(--oro); text-decoration:none; cursor:pointer; text-align:center; }
+.btn:hover { filter:brightness(1.08); }
+.btn.borde { background:transparent; color:var(--texto); border-color:#55575c; } .btn.oscuro { background:#0c0c0d; color:var(--texto); border-color:#0c0c0d; display:block; }
+.enlace { background:none; border:0; color:var(--oro); cursor:pointer; font:inherit; padding:6px 0; text-decoration:underline; } .peligro { color:var(--mal); }
+.franja { background:#131416; border-block:1px solid var(--linea); }
+
+.nav, .pnav { position:sticky; top:0; z-index:5; background:rgba(12,12,13,.94); border-bottom:1px solid var(--linea); }
+.nav-in { display:flex; align-items:center; gap:20px; padding-block:12px; } .nav nav { display:flex; gap:22px; flex:1; flex-wrap:wrap; }
+.nav nav a, .pnav nav a { color:var(--texto); text-decoration:none; font-weight:500; font-size:.95rem; }
+.marca { font:700 1.3rem "Barlow Condensed", Arial, sans-serif; text-transform:uppercase; color:var(--texto); text-decoration:none; }
+.hero { padding-top:64px; }
+
+.tarjetas { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; margin-top:24px; }
+.tarjeta { background:var(--caja); border:1px solid var(--linea); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.tarjeta img { width:100%; height:190px; object-fit:cover; background:#fff; } .tarjeta div { padding:18px; display:flex; flex-direction:column; gap:8px; flex:1; } .tarjeta p { margin:0; color:#d6d4cc; } .tarjeta .btn { margin-top:auto; }
+.precio { font:700 1.5rem "Barlow Condensed", Arial, sans-serif; color:var(--texto) !important; } .precio small { font:400 .85rem Barlow, Arial, sans-serif; color:var(--suave); }
+.banda { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; background:var(--caja); border:1px solid var(--linea); border-radius:12px; padding:22px; margin-top:22px; } .banda p { margin:0; }
+.pasos { list-style:none; counter-reset:paso; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px; }
+.pasos li { counter-increment:paso; background:var(--caja); border:1px solid var(--linea); border-radius:12px; padding:18px; color:#d6d4cc; }
+.pasos li::before { content:counter(paso); display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--oro); color:#111; font-weight:700; margin-bottom:10px; }
+.pasos b { display:block; font:700 1.1rem "Barlow Condensed", Arial, sans-serif; text-transform:uppercase; color:var(--texto); }
+.veh, .dos { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; align-items:start; margin:24px auto; }
+.veh-foto, .dos > img { border-radius:12px; width:100%; background:#fff; object-fit:cover; max-height:380px; }
+.precios { width:100%; border-collapse:collapse; } .precios td { padding:12px 14px; border:1px solid var(--linea); background:var(--caja); } .precios td:last-child { text-align:right; font-weight:600; }
+.sub { margin-top:28px; }
+.checks { list-style:none; padding:0; margin:12px 0; } .checks li { padding:10px 0 10px 30px; border-bottom:1px solid var(--linea); position:relative; } .checks li::before { content:"✓"; color:var(--ok); position:absolute; left:4px; font-weight:700; }
+.nota { border:1px dashed #55575c; border-radius:10px; padding:14px; }
+
+.caja { background:var(--caja); border:1px solid var(--linea); border-radius:12px; padding:22px; margin:22px 0; }
+.rejilla { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0 18px; }
+label, .etq { display:block; font-weight:600; font-size:.9rem; margin:12px 0 0; }
+input, select, textarea { width:100%; margin-top:6px; padding:12px; background:#0c0c0d; color:var(--texto); border:1px solid #3a3c41; border-radius:8px; font:inherit; }
+input:focus, select:focus, textarea:focus { outline:2px solid var(--oro); outline-offset:1px; }
+input[type=checkbox] { width:auto; margin:0 8px 0 0; } .check { font-weight:400; display:flex; align-items:flex-start; margin:14px 0; }
+input[type=file] { padding:8px; } form .btn { margin-top:16px; } .fila form .btn, .fila .btn { margin-top:0; }
+.trampa { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+.aviso { max-width:1060px; margin:16px auto; padding:14px 18px; border-radius:10px; background:#2a2410; border:1px solid var(--oro); } .aviso.ok { background:#12261a; border-color:var(--ok); } .aviso.error { background:#2b1514; border-color:var(--mal); } .aviso p { margin:.3em 0; }
+.pie { border-top:1px solid var(--linea); } .pie-in { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:24px; } .pie p { margin:4px 0; color:#d6d4cc; }
+.wa { position:fixed; right:18px; bottom:18px; background:#25d366; color:#06210f; font-weight:700; padding:13px 22px; border-radius:99px; text-decoration:none; box-shadow:0 6px 20px rgba(0,0,0,.5); z-index:6; }
+
+/* Documento */
+.doc .marca { display:inline-block; margin-bottom:16px; }
+.hoja { background:#fff; color:#16171a; border-radius:10px; padding:28px; margin:16px 0; }
+.hoja header { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; border-bottom:2px solid #16171a; padding-bottom:12px; } .hoja header p { margin:0; color:#555; }
+.datos { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px 20px; margin:16px 0; } .datos dt { font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; opacity:.65; } .datos dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+.partidas { width:100%; border-collapse:collapse; margin:16px 0; } .partidas th, .partidas td { padding:10px; border-bottom:1px solid #ddd; text-align:left; } .partidas td:last-child, .partidas th:last-child { text-align:right; white-space:nowrap; } .partidas tfoot td { font-weight:700; font-size:1.2rem; border-bottom:0; }
+.texto p, .detalle p { margin:.6em 0; overflow-wrap:anywhere; }
+.firmas { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:24px; margin-top:24px; } .firma-caja img { height:90px; border-bottom:1px solid #16171a; } .firma-caja p { margin:6px 0 0; font-size:.9rem; }
+.huella { font-size:.72rem; color:#666; overflow-wrap:anywhere; }
+.pad { width:100%; height:auto; background:#fff; border-radius:8px; border:2px dashed #888; touch-action:none; margin-top:6px; cursor:crosshair; }
+.firma-actual { background:#fff; border-radius:8px; height:90px; margin-top:8px; }
+.estado { display:inline-block; font:600 .72rem Barlow, Arial, sans-serif; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:#3a3c41; color:#fff; vertical-align:middle; white-space:nowrap; }
+.e-nueva, .e-cambios { background:var(--oro); color:#111; } .e-firmada, .e-aprobada, .e-cerrada { background:var(--ok); } .e-rechazada, .e-anulada { background:var(--mal); } .e-enviada, .e-cotizada { background:#2f6fd0; }
+details summary { cursor:pointer; font-weight:600; }
+
+/* Panel */
+.pnav { display:flex; flex-wrap:wrap; gap:18px; align-items:center; padding:12px 20px; } .pnav nav { display:flex; gap:18px; flex:1; flex-wrap:wrap; } .pnav form { margin:0; }
+.pmain { max-width:1100px; margin:0 auto; padding:28px 20px 80px; }
+.tabla { width:100%; border-collapse:collapse; margin:16px 0; display:block; overflow-x:auto; } .tabla th, .tabla td { padding:11px 12px; border-bottom:1px solid var(--linea); text-align:left; white-space:nowrap; } .tabla th { font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--suave); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; } .chip { padding:6px 14px; border-radius:99px; border:1px solid #55575c; color:var(--texto); text-decoration:none; font-size:.85rem; } .chip.on { background:var(--oro); color:#111; border-color:var(--oro); }
+.partidas-ed { width:100%; } .partidas-ed td { padding:0 8px 0 0; } .partidas-ed td:nth-child(2) { width:150px; } .partidas-ed td:last-child { width:70px; }
+.total { font-size:1.2rem; margin:0; } .copiable { font-size:.85rem; }
+.acordeon { background:var(--caja); border:1px solid var(--linea); border-radius:12px; padding:14px 18px; margin:12px 0; } .acordeon summary { display:flex; align-items:center; gap:12px; } .acordeon summary img { width:64px; height:44px; object-fit:cover; border-radius:6px; background:#fff; } .acordeon .caja { border:0; padding:0; }
+.panel h1 { font-size:2rem; } .panel h2 { font-size:1.4rem; margin-top:28px; } .panel h3 { margin-top:22px; }
+
+@media (max-width:760px) { .nav nav { display:none; } .cont { padding:36px 16px; } .hoja { padding:18px; } }
+@media print { body { background:#fff; } .nav, .pnav, .wa, .caja, .btn, .aviso, .marca, form, details, .pmain > p, .pmain > h1 { display:none !important; } .hoja { padding:0; } }
