@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR2 Rentas — demostración</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>/* VR2 Rentas */
+:root { --fondo:#0c0c0d; --caja:#17181a; --linea:#2a2c30; --texto:#f3f1ea; --suave:#a9a8a2; --oro:#e8a917; --ok:#2faa5e; --mal:#d9534f; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:80px; }
+body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.55 Barlow, "Segoe UI", Arial, sans-serif; }
+img { max-width:100%; display:block; }
+a { color:var(--oro); }
+h1,h2,h3,h4 { font-family:"Barlow Condensed", "Arial Narrow", Arial, sans-serif; text-transform:uppercase; line-height:1.05; margin:0 0 .4em; letter-spacing:.01em; }
+h1 { font-size:clamp(2.2rem, 6vw, 4rem); } h2 { font-size:clamp(1.7rem, 4vw, 2.4rem); } h3 { font-size:1.3rem; } h4 { font-size:1rem; }
+.cont { max-width:1100px; margin:0 auto; padding:48px 20px; }
+.angosto { max-width:780px; } .centro { text-align:center; justify-content:center; }
+.suave { color:var(--suave); } .lead { font-size:1.15rem; color:#d6d4cc; max-width:640px; } .centro .lead { margin-inline:auto; }
+.sobre { font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--suave); margin:0 0 6px; font-weight:600; }
+.pastilla { display:inline-block; background:var(--oro); color:#111; font-weight:600; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; padding:6px 14px; border-radius:99px; margin-bottom:18px; }
+.fila { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:16px 0; } .fila form { display:flex; gap:12px; flex-wrap:wrap; margin:0; } .entre { justify-content:space-between; }
+.btn { display:inline-block; background:var(--oro); color:#111; font:600 .95rem Barlow, Arial, sans-serif; padding:13px 22px; border-radius:8px; border:1px solid var(--oro); text-decoration:none; cursor:pointer; text-align:center; }
+.btn:hover { filter:brightness(1.08); }
+.btn.borde { background:transparent; color:var(--texto); border-color:#55575c; } .btn.oscuro { background:#0c0c0d; color:var(--texto); border-color:#0c0c0d; display:block; }
+.enlace { background:none; border:0; color:var(--oro); cursor:pointer; font:inherit; padding:6px 0; text-decoration:underline; } .peligro { color:var(--mal); }
+.franja { background:#131416; border-block:1px solid var(--linea); }
+
+.nav, .pnav { position:sticky; top:0; z-index:5; background:rgba(12,12,13,.94); border-bottom:1px solid var(--linea); }
+.nav-in { display:flex; align-items:center; gap:20px; padding-block:12px; } .nav nav { display:flex; gap:22px; flex:1; flex-wrap:wrap; }
+.nav nav a, .pnav nav a { color:var(--texto); text-decoration:none; font-weight:500; font-size:.95rem; }
+.marca { font:700 1.3rem "Barlow Condensed", Arial, sans-serif; text-transform:uppercase; color:var(--texto); text-decoration:none; }
+.hero { padding-top:64px; }
+
+.tarjetas { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; margin-top:24px; }
+.tarjeta { background:var(--caja); border:1px solid var(--linea); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.tarjeta img { width:100%; height:190px; object-fit:cover; background:#fff; } .tarjeta div { padding:18px; display:flex; flex-direction:column; gap:8px; flex:1; } .tarjeta p { margin:0; color:#d6d4cc; } .tarjeta .btn { margin-top:auto; }
+.precio { font:700 1.5rem "Barlow Condensed", Arial, sans-serif; color:var(--texto) !important; } .precio small { font:400 .85rem Barlow, Arial, sans-serif; color:var(--suave); }
+.banda { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; background:var(--caja); border:1px solid var(--linea); border-radius:12px; padding:22px; margin-top:22px; } .banda p { margin:0; }
+.pasos { list-style:none; counter-reset:paso; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px; }
+.pasos li { counter-increment:paso; background:var(--caja); border:1px solid var(--linea); border-radius:12px; padding:18px; color:#d6d4cc; }
+.pasos li::before { content:counter(paso); display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--oro); color:#111; font-weight:700; margin-bottom:10px; }
+.pasos b { display:block; font:700 1.1rem "Barlow Condensed", Arial, sans-serif; text-transform:uppercase; color:var(--texto); }
+.veh, .dos { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; align-items:start; margin:24px auto; }
+.veh-foto, .dos > img { border-radius:12px; width:100%; background:#fff; object-fit:cover; max-height:380px; }
+.precios { width:100%; border-collapse:collapse; } .precios td { padding:12px 14px; border:1px solid var(--linea); background:var(--caja); } .precios td:last-child { text-align:right; font-weight:600; }
+.sub { margin-top:28px; }
+.checks { list-style:none; padding:0; margin:12px 0; } .checks li { padding:10px 0 10px 30px; border-bottom:1px solid var(--linea); position:relative; } .checks li::before { content:"✓"; color:var(--ok); position:absolute; left:4px; font-weight:700; }
+.nota { border:1px dashed #55575c; border-radius:10px; padding:14px; }
+
+.caja { background:var(--caja); border:1px solid var(--linea); border-radius:12px; padding:22px; margin:22px 0; }
+.rejilla { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0 18px; }
+label, .etq { display:block; font-weight:600; font-size:.9rem; margin:12px 0 0; }
+input, select, textarea { width:100%; margin-top:6px; padding:12px; background:#0c0c0d; color:var(--texto); border:1px solid #3a3c41; border-radius:8px; font:inherit; }
+input:focus, select:focus, textarea:focus { outline:2px solid var(--oro); outline-offset:1px; }
+input[type=checkbox] { width:auto; margin:0 8px 0 0; } .check { font-weight:400; display:flex; align-items:flex-start; margin:14px 0; }
+input[type=file] { padding:8px; } form .btn { margin-top:16px; } .fila form .btn, .fila .btn { margin-top:0; }
+.trampa { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+.aviso { max-width:1060px; margin:16px auto; padding:14px 18px; border-radius:10px; background:#2a2410; border:1px solid var(--oro); } .aviso.ok { background:#12261a; border-color:var(--ok); } .aviso.error { background:#2b1514; border-color:var(--mal); } .aviso p { margin:.3em 0; }
+.pie { border-top:1px solid var(--linea); } .pie-in { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:24px; } .pie p { margin:4px 0; color:#d6d4cc; }
+.wa { position:fixed; right:18px; bottom:18px; background:#25d366; color:#06210f; font-weight:700; padding:13px 22px; border-radius:99px; text-decoration:none; box-shadow:0 6px 20px rgba(0,0,0,.5); z-index:6; }
+
+/* Documento */
+.doc .marca { display:inline-block; margin-bottom:16px; }
+.hoja { background:#fff; color:#16171a; border-radius:10px; padding:28px; margin:16px 0; }
+.hoja header { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; border-bottom:2px solid #16171a; padding-bottom:12px; } .hoja header p { margin:0; color:#555; }
+.datos { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px 20px; margin:16px 0; } .datos dt { font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; opacity:.65; } .datos dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+.partidas { width:100%; border-collapse:collapse; margin:16px 0; } .partidas th, .partidas td { padding:10px; border-bottom:1px solid #ddd; text-align:left; } .partidas td:last-child, .partidas th:last-child { text-align:right; white-space:nowrap; } .partidas tfoot td { font-weight:700; font-size:1.2rem; border-bottom:0; }
+.texto p, .detalle p { margin:.6em 0; overflow-wrap:anywhere; }
+.firmas { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:24px; margin-top:24px; } .firma-caja img { height:90px; border-bottom:1px solid #16171a; } .firma-caja p { margin:6px 0 0; font-size:.9rem; }
+.huella { font-size:.72rem; color:#666; overflow-wrap:anywhere; }
+.pad { width:100%; height:auto; background:#fff; border-radius:8px; border:2px dashed #888; touch-action:none; margin-top:6px; cursor:crosshair; }
+.firma-actual { background:#fff; border-radius:8px; height:90px; margin-top:8px; }
+.estado { display:inline-block; font:600 .72rem Barlow, Arial, sans-serif; letter-spacing:.05em; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:#3a3c41; color:#fff; vertical-align:middle; white-space:nowrap; }
+.e-nueva, .e-cambios { background:var(--oro); color:#111; } .e-firmada, .e-aprobada, .e-cerrada { background:var(--ok); } .e-rechazada, .e-anulada { background:var(--mal); } .e-enviada, .e-cotizada { background:#2f6fd0; }
+details summary { cursor:pointer; font-weight:600; }
+
+/* Panel */
+.pnav { display:flex; flex-wrap:wrap; gap:18px; align-items:center; padding:12px 20px; } .pnav nav { display:flex; gap:18px; flex:1; flex-wrap:wrap; } .pnav form { margin:0; }
+.pmain { max-width:1100px; margin:0 auto; padding:28px 20px 80px; }
+.tabla { width:100%; border-collapse:collapse; margin:16px 0; display:block; overflow-x:auto; } .tabla th, .tabla td { padding:11px 12px; border-bottom:1px solid var(--linea); text-align:left; white-space:nowrap; } .tabla th { font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--suave); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; } .chip { padding:6px 14px; border-radius:99px; border:1px solid #55575c; color:var(--texto); text-decoration:none; font-size:.85rem; } .chip.on { background:var(--oro); color:#111; border-color:var(--oro); }
+.partidas-ed { width:100%; } .partidas-ed td { padding:0 8px 0 0; } .partidas-ed td:nth-child(2) { width:150px; } .partidas-ed td:last-child { width:70px; }
+.total { font-size:1.2rem; margin:0; } .copiable { font-size:.85rem; }
+.acordeon { background:var(--caja); border:1px solid var(--linea); border-radius:12px; padding:14px 18px; margin:12px 0; } .acordeon summary { display:flex; align-items:center; gap:12px; } .acordeon summary img { width:64px; height:44px; object-fit:cover; border-radius:6px; background:#fff; } .acordeon .caja { border:0; padding:0; }
+.panel h1 { font-size:2rem; } .panel h2 { font-size:1.4rem; margin-top:28px; } .panel h3 { margin-top:22px; }
+
+@media (max-width:760px) { .nav nav { display:none; } .cont { padding:36px 16px; } .hoja { padding:18px; } }
+@media print { body { background:#fff; } .nav, .pnav, .wa, .caja, .btn, .aviso, .marca, form, details, .pmain > p, .pmain > h1 { display:none !important; } .hoja { padding:0; } }
+
+.demo-barra{background:#e8a917;color:#111;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.9rem}
+.demo-barra b{font-family:"Barlow Condensed",Arial,sans-serif;text-transform:uppercase;font-size:1.05rem}
+.demo-barra button{font:600 .85rem Barlow,Arial,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid #111;background:transparent;color:#111;cursor:pointer}
+.demo-barra button.on{background:#111;color:#fff}
+.demo-nota{flex-basis:100%;margin:0;font-size:.8rem}
+.demo-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.6);z-index:20;max-width:90vw;font-weight:600}
+[data-imprimir]{display:none}
+</style></head><body>
+<div class="demo-barra"><b>Demostración de VR2 Rentas</b><button type="button" data-ver="publica">Página pública</button><button type="button" data-ver="cliente">Lo que firma el cliente</button><button type="button" data-ver="solicitudes">Panel: solicitudes</button><button type="button" data-ver="solicitud">Panel: una solicitud</button><button type="button" data-ver="documento">Panel: armar la proforma</button>
+<p class="demo-nota">Son las pantallas reales del sistema con datos de ejemplo. Aquí los formularios no envían ni guardan nada; puedes probar la firma en "Lo que firma el cliente".</p></div>
+<section class="vista publica" data-vista="publica" hidden>
+<header class="nav"><div class="cont nav-in">
+  <a class="marca" href="#inicio">VR2 Rentas</a>
+  <nav><a href="#servicios">Servicios</a><a href="#carros">Renta de carros</a><a href="#basura">Basura</a>
+  <a href="#maquina">La máquina</a><a href="#proceso">Cómo funciona</a></nav>
+  <a class="btn" href="#cotizar">Pedir cotización</a>
+</div></header>
+
+<section class="hero cont" id="inicio">
+  <span class="pastilla">VR2 Rentas — Kansas City y alrededores</span>
+  <h1>Renta de carros, retiro de basura y renta de máquina</h1>
+  <p class="lead">Tres servicios en un solo lugar. La renta de carros tiene vehículos, requisitos y precios claros.
+  Para basura y la máquina, describes el trabajo y te preparamos la cotización.</p>
+  <div class="fila"><a class="btn" href="#carros">Ver la renta de carros</a>
+  <a class="btn borde" href="#cotizar">Describir mi trabajo</a></div>
+</section>
+
+<section class="cont" id="servicios">
+  <p class="sobre">Página principal</p><h2>Nuestros servicios</h2>
+  <p class="suave">Elige un servicio para ver el detalle. El carro se renta con aplicación; la basura y la máquina
+  se cotizan según el trabajo.</p>
+  <div class="tarjetas">
+    <article class="tarjeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkZvdG8gZGVsIHZlaMOtY3VsbyBwZW5kaWVudGUiPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iI2VjZWFlNCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4YTg4ODAiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNTAgMzAwaC0zMGEyMCAyMCAwIDAgMS0yMC0yMHYtMzBhMzAgMzAgMCAwIDEgMjQtMjlsOTYtMjEgNjAtNTZhNDAgNDAgMCAwIDEgMjctMTFoMTUwYTQwIDQwIDAgMCAxIDMwIDE0bDQ4IDU1IDk2IDE4YTMwIDMwIDAgMCAxIDI0IDI5djMxYTIwIDIwIDAgMCAxLTIwIDIwaC0yNSIvPgo8cGF0aCBkPSJNMjcwIDMwMGgyNTBNMjMyIDIwMGgzMDAiLz48Y2lyY2xlIGN4PSIyMTAiIGN5PSIzMDIiIHI9IjQyIi8+PGNpcmNsZSBjeD0iNTgwIiBjeT0iMzAyIiByPSI0MiIvPjwvZz4KPHRleHQgeD0iNDAwIiB5PSI0MjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzZiNjk2MiI+Rm90byBkZWwgdmVow61jdWxvIOKAlCBzw7piZWxhIGRlc2RlIGVsIHBhbmVsPC90ZXh0Pgo8L3N2Zz4K" alt="Renta de carros"><div><h3>Renta de carros</h3>
+      <p>Carro listo para trabajar en Uber, Lyft, Amazon Flex y plataformas similares, con renta semanal y millas incluidas.</p>
+      <p class="precio">$235 <small>/ semana</small></p><a class="btn oscuro" href="#carros">Ver vehículos, requisitos y precios</a></div></article>
+    <article class="tarjeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkZvdG8gZGUgcmV0aXJvIGRlIGJhc3VyYSBwZW5kaWVudGUiPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iI2VjZWFlNCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4YTg4ODAiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xMzAgMzAwaDQ3MHYtMTMwSDEzMHpNNjAwIDMwMGg5ME0xMzAgMjAwbC0zMC00MCIvPgo8cGF0aCBkPSJNMTkwIDE3MHYtNDBoODB2NDBNMzAwIDE3MGwzMC02MGg3MGwyMCA2ME00NTAgMTcwdi03MGg5MHY3MCIvPgo8Y2lyY2xlIGN4PSIyNTAiIGN5PSIzMzAiIHI9IjM0Ii8+PGNpcmNsZSBjeD0iNDgwIiBjeT0iMzMwIiByPSIzNCIvPjwvZz4KPHRleHQgeD0iNDAwIiB5PSI0MzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzZiNjk2MiI+Rm90byBkZWwgc2VydmljaW8g4oCUIHPDumJlbGEgZGVzZGUgZWwgcGFuZWw8L3RleHQ+Cjwvc3ZnPgo=" alt="Retiro de basura"><div><h3>Retiro de basura</h3>
+      <p>Recogemos muebles, escombros, limpieza de casas, garajes y terrenos. El precio depende del trabajo: se cotiza caso por caso.</p>
+      <p class="precio">Cotización <small>sin compromiso</small></p><a class="btn oscuro" href="#basura">Cómo pedir la cotización</a></div></article>
+    <article class="tarjeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkZvdG8gZGUgbGEgbcOhcXVpbmEgcGVuZGllbnRlIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiNlY2VhZTQiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGE4ODgwIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cmVjdCB4PSIxOTAiIHk9IjI5MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSI3MCIgcng9IjM1Ii8+PGNpcmNsZSBjeD0iMjM1IiBjeT0iMzI1IiByPSIxNCIvPjxjaXJjbGUgY3g9IjQ3NSIgY3k9IjMyNSIgcj0iMTQiLz4KPHBhdGggZD0iTTIzMCAyOTB2LTExMGgxNzBsNjAgMTEwTTQwMCAxODBsMTUwIDkwTTU1MCAyNzBsOTAgMTAtMTAgNzBoLTkweiIvPjwvZz4KPHRleHQgeD0iNDAwIiB5PSI0MzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzZiNjk2MiI+Rm90byBkZSBsYSBtw6FxdWluYSDigJQgc8O6YmVsYSBkZXNkZSBlbCBwYW5lbDwvdGV4dD4KPC9zdmc+Cg==" alt="Renta de la máquina"><div><h3>Renta de la máquina</h3>
+      <p>Mini skid steer AGT YRST14 para mover tierra, escombros, troncos y trabajos en espacios reducidos.</p>
+      <p class="precio">Cotización <small>por trabajo o por día</small></p><a class="btn oscuro" href="#maquina">Ver la máquina</a></div></article>
+  </div>
+  <div class="banda"><div><h3>¿Necesitas transporte? Servicio de movilidad VR2</h3>
+    <p class="suave">Viajes privados, al aeropuerto y traslados: chofer, reserva y tarifas en su propia página.</p></div>
+    <a class="btn" href="https://vr2service.com" target="_blank" rel="noopener">Ir al servicio de movilidad →</a></div>
+</section>
+
+<section class="franja" id="proceso"><div class="cont">
+  <p class="sobre">El proceso, paso a paso</p><h2>De la solicitud a la firma</h2>
+  <ol class="pasos">
+    <li><b>Envías tu solicitud</b>Para carros llenas la aplicación; para basura o la máquina describes el trabajo.</li>
+    <li><b>Recibes la cotización</b>Revisamos tu solicitud y te pasamos el precio. En carros, los precios ya están publicados.</li>
+    <li><b>Proforma</b>Te llega un enlace con la proforma: el detalle y el monto. Puedes pedir cambios o aceptarla.</li>
+    <li><b>Firma de la proforma</b>Al aceptarla, la firmas desde tu teléfono o computadora. Sin papeles.</li>
+    <li><b>Contrato</b>Con la proforma firmada se genera el contrato, con los mismos datos y monto.</li>
+    <li><b>Firma del contrato</b>Firmas el contrato y queda cerrado: se agenda el trabajo o la entrega del vehículo.</li>
+  </ol>
+</div></section>
+
+<section class="cont" id="carros">
+  <p class="sobre">Servicio 1</p><h2>Renta de carros</h2>
+  <p class="suave">Pensada para quien quiere trabajar manejando. Si quieres un vehículo, el primer paso es llenar la aplicación.</p>
+  
+<div class="veh">
+  <img class="veh-foto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkZvdG8gZGVsIHZlaMOtY3VsbyBwZW5kaWVudGUiPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iI2VjZWFlNCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4YTg4ODAiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNTAgMzAwaC0zMGEyMCAyMCAwIDAgMS0yMC0yMHYtMzBhMzAgMzAgMCAwIDEgMjQtMjlsOTYtMjEgNjAtNTZhNDAgNDAgMCAwIDEgMjctMTFoMTUwYTQwIDQwIDAgMCAxIDMwIDE0bDQ4IDU1IDk2IDE4YTMwIDMwIDAgMCAxIDI0IDI5djMxYTIwIDIwIDAgMCAxLTIwIDIwaC0yNSIvPgo8cGF0aCBkPSJNMjcwIDMwMGgyNTBNMjMyIDIwMGgzMDAiLz48Y2lyY2xlIGN4PSIyMTAiIGN5PSIzMDIiIHI9IjQyIi8+PGNpcmNsZSBjeD0iNTgwIiBjeT0iMzAyIiByPSI0MiIvPjwvZz4KPHRleHQgeD0iNDAwIiB5PSI0MjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzZiNjk2MiI+Rm90byBkZWwgdmVow61jdWxvIOKAlCBzw7piZWxhIGRlc2RlIGVsIHBhbmVsPC90ZXh0Pgo8L3N2Zz4K" alt="Volkswagen Jetta 2017">
+  <div>
+    <h3>Volkswagen Jetta 2017</h3><p class="suave">Carro listo para trabajar en Uber, Lyft, Amazon Flex y entregas.</p>
+    <table class="precios">
+      <tr><td>Renta semanal</td><td>$235 / semana</td></tr>
+      <tr><td>Depósito (al inicio)</td><td>$300</td></tr>
+      <tr><td>Millas incluidas</td><td>1,500 por semana</td></tr>
+      <tr><td>Milla extra</td><td>$0.25</td></tr>
+    </table>
+  </div>
+</div>
+  <h3 class="sub">Requisitos</h3><ul class="checks"><li>Llenar la aplicación de renta: sin aplicación no se aparta el vehículo.</li><li>Licencia de conducir vigente.</li><li>Ser conductor autorizado: cada persona que maneje el carro debe quedar registrada.</li><li>Pagar el depósito al firmar.</li><li>Usar el carro dentro de las millas semanales incluidas; la milla extra se cobra aparte.</li><li>Firmar el acuerdo con firma electrónica: primero la proforma y luego el contrato.</li></ul>
+  <form class="caja" id="aplicar" method="post" action="/aplicacion">
+    <h3>Aplicación para rentar un vehículo</h3>
+    <p class="suave">Llena tus datos. Revisamos tu solicitud y, si es aprobada, te enviamos la proforma para firmar.</p>
+    <input class="trampa" type="text" name="sitio" tabindex="-1" autocomplete="off">
+    <div class="rejilla">
+      <label>Nombre completo *<input name="nombre" required maxlength="120" value=""></label>
+      <label>Teléfono *<input name="telefono" type="tel" required maxlength="30" value=""></label>
+      <label>Correo electrónico<input name="correo" type="email" maxlength="120" value=""></label>
+      <label>N.º de licencia de conducir *<input name="licencia" required maxlength="40" value=""></label>
+      <label>¿Para qué trabajo lo vas a usar? *<select name="uso" required><option value="">Selecciona…</option><option value="Uber">Uber</option><option value="Lyft">Lyft</option><option value="Amazon Flex">Amazon Flex</option><option value="Entregas">Entregas</option><option value="Uso personal">Uso personal</option><option value="Otro">Otro</option></select></label>
+      <label>Vehículo<select name="vehiculo_id"><option value="1">Volkswagen Jetta 2017 — $235/semana</option></select></label>
+      <label>Fecha en que lo necesitas<input name="inicio" type="date" value=""></label>
+      <label>¿Cuántas semanas?<input name="semanas" type="number" min="1" max="104" placeholder="Ej. 4" value=""></label>
+    </div>
+    <label>Algo más que debamos saber<textarea name="notas" rows="3" maxlength="1500"
+      placeholder="Dirección, experiencia manejando en plataformas, etc."></textarea></label>
+    <button class="btn" type="submit">Enviar aplicación</button>
+  </form>
+</section>
+
+<section class="franja" id="basura"><div class="cont dos">
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkZvdG8gZGUgcmV0aXJvIGRlIGJhc3VyYSBwZW5kaWVudGUiPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iI2VjZWFlNCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4YTg4ODAiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xMzAgMzAwaDQ3MHYtMTMwSDEzMHpNNjAwIDMwMGg5ME0xMzAgMjAwbC0zMC00MCIvPgo8cGF0aCBkPSJNMTkwIDE3MHYtNDBoODB2NDBNMzAwIDE3MGwzMC02MGg3MGwyMCA2ME00NTAgMTcwdi03MGg5MHY3MCIvPgo8Y2lyY2xlIGN4PSIyNTAiIGN5PSIzMzAiIHI9IjM0Ii8+PGNpcmNsZSBjeD0iNDgwIiBjeT0iMzMwIiByPSIzNCIvPjwvZz4KPHRleHQgeD0iNDAwIiB5PSI0MzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzZiNjk2MiI+Rm90byBkZWwgc2VydmljaW8g4oCUIHPDumJlbGEgZGVzZGUgZWwgcGFuZWw8L3RleHQ+Cjwvc3ZnPgo=" alt="Retiro de basura">
+  <div><p class="sobre">Servicio 2</p><h2>Retiro de basura</h2>
+    <p>Retiramos lo que ya no quieres y lo llevamos a disposición. Cada trabajo es distinto, por eso
+    <b>no hay precio fijo: se cotiza según el trabajo</b>.</p>
+    <ul class="checks"><li>Muebles y electrodomésticos viejos</li><li>Escombros de remodelación</li>
+    <li>Limpieza de casas, garajes, sótanos y terrenos</li><li>Desechos de jardín y troncos</li></ul>
+    <p class="nota"><b>Para cotizarte:</b> describe qué hay que retirar, en qué dirección o zona y, si puedes, manda fotos por WhatsApp.</p>
+    <a class="btn" href="#cotizar" data-servicio="basura">Describir mi trabajo</a></div>
+</div></section>
+
+<section class="cont dos" id="maquina">
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkZvdG8gZGUgbGEgbcOhcXVpbmEgcGVuZGllbnRlIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiNlY2VhZTQiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGE4ODgwIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cmVjdCB4PSIxOTAiIHk9IjI5MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSI3MCIgcng9IjM1Ii8+PGNpcmNsZSBjeD0iMjM1IiBjeT0iMzI1IiByPSIxNCIvPjxjaXJjbGUgY3g9IjQ3NSIgY3k9IjMyNSIgcj0iMTQiLz4KPHBhdGggZD0iTTIzMCAyOTB2LTExMGgxNzBsNjAgMTEwTTQwMCAxODBsMTUwIDkwTTU1MCAyNzBsOTAgMTAtMTAgNzBoLTkweiIvPjwvZz4KPHRleHQgeD0iNDAwIiB5PSI0MzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzZiNjk2MiI+Rm90byBkZSBsYSBtw6FxdWluYSDigJQgc8O6YmVsYSBkZXNkZSBlbCBwYW5lbDwvdGV4dD4KPC9zdmc+Cg==" alt="Mini skid steer">
+  <div><p class="sobre">Servicio 3</p><h2>Renta de la máquina — mini skid steer</h2>
+    <p><b>AGT YRST14</b>, mini skid steer de orugas: entra donde una máquina grande no puede y hace el trabajo pesado
+    en patios, terrenos y obras chicas.</p>
+    <ul class="checks"><li>Mover tierra, grava y escombros</li><li>Nivelar terrenos y patios</li>
+    <li>Mover troncos y material pesado</li><li>Trabajos con accesorios, según la tarea</li></ul>
+    <p class="nota"><b>Para cotizarte:</b> describe qué hay que mover o hacer, dónde y por cuántos días.</p>
+    <a class="btn" href="#cotizar" data-servicio="maquina">Describir mi trabajo</a></div>
+</section>
+
+<section class="franja" id="cotizar"><div class="cont">
+  <p class="sobre">Basura y máquina</p><h2>Pide tu cotización</h2>
+  <p class="suave">Describe el trabajo. Con tu descripción preparamos la cotización y te enviamos la proforma.</p>
+  <form class="caja" method="post" action="/cotizacion">
+    <input class="trampa" type="text" name="sitio" tabindex="-1" autocomplete="off">
+    <div class="rejilla">
+      <label>Servicio *<select name="tipo" id="tipo-cot" required><option value="">Selecciona…</option>
+        <option value="basura">Retiro de basura</option><option value="maquina">Renta de la máquina</option></select></label>
+      <label>Tu nombre *<input name="nombre" required maxlength="120"></label>
+      <label>Tu teléfono *<input name="telefono" type="tel" required maxlength="30"></label>
+      <label>Correo electrónico<input name="correo" type="email" maxlength="120"></label>
+    </div>
+    <label>Dirección o zona del trabajo<input name="direccion" maxlength="200" placeholder="Ej. Overland Park, KS"></label>
+    <label>Describe el trabajo *<textarea name="descripcion" rows="4" required maxlength="2000"
+      placeholder="Ej. Necesito retirar los escombros de una remodelación de baño y un sofá viejo. Está en el garaje."></textarea></label>
+    <button class="btn" type="submit">Enviar solicitud</button>
+  </form>
+</div></section>
+
+<footer class="pie"><div class="cont pie-in">
+  <div><h4>VR2 Rentas</h4><p>Renta de carros · Retiro de basura · Renta de máquina</p><p>Kansas City y alrededores</p></div>
+  <div><h4>Contacto</h4><p>Teléfono / WhatsApp: <a href="https://wa.me/19137042031?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20VR2%20Rentas.">(913) 704-2031</a></p></div>
+  <div><h4>Servicio de movilidad</h4><p><a href="https://vr2service.com" target="_blank" rel="noopener">Viajes privados y traslados →</a></p></div>
+</div></footer>
+<a class="wa" href="https://wa.me/19137042031?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20VR2%20Rentas." target="_blank" rel="noopener">WhatsApp</a>
+</section><section class="vista publica" data-vista="cliente" hidden><div id="por-firmar"><main class="cont angosto doc"><a class="marca" href="/">VR2 Rentas</a><article class="hoja">
+<header><div><h2>Proforma P-0001</h2><p>VR2 Rentas · Kansas City y alrededores · Tel. (913) 704-2031</p></div>
+<span class="estado e-enviada">Enviada al cliente</span></header>
+<dl class="datos"><div><dt>Cliente</dt><dd>Cliente de ejemplo B</dd></div><div><dt>Teléfono</dt><dd>(913) 555-0102</dd></div>
+<div><dt>Servicio</dt><dd>Retiro de basura</dd></div><div><dt>Fecha</dt><dd>06/12/2026</dd></div></dl>
+<div class="detalle"><h4>Detalle</h4><p>Retirar los escombros de una remodelación de baño, un sofá y un colchón. Todo está en el garaje.</p><p>Lugar: Overland Park, KS</p></div>
+<table class="partidas"><thead><tr><th>Concepto</th><th>Monto (USD)</th></tr></thead><tbody><tr><td>Retiro de escombros de remodelación de baño</td><td>$280</td></tr><tr><td>Retiro de sofá y colchón</td><td>$90</td></tr><tr><td>Tarifa de disposición</td><td>$45</td></tr></tbody>
+<tfoot><tr><td>Total</td><td>$415</td></tr></tfoot></table>
+<div class="texto"><p>Esta proforma es válida por 7 días a partir de su fecha de emisión.</p><p>Los montos están en dólares (USD).</p><p>Al aceptar y firmar esta proforma confirmas que estás de acuerdo con el detalle y el monto. Después recibirás el contrato, con estos mismos datos, para firmarlo también.</p><p>Si algo no está correcto, usa &quot;Pedir cambios&quot; antes de firmar.</p></div></article>
+
+<details class="caja"><summary>Pedir cambios</summary>
+<form method="post" action="/d/demo/cambios">
+<label>¿Qué hay que cambiar?<textarea name="cambios" rows="3" required maxlength="1500"></textarea></label>
+<button class="btn borde" type="submit">Enviar cambios</button></form></details>
+<form class="caja" method="post" action="/d/demo/firmar" data-firma-form>
+<h3>Aceptar y firmar la proforma</h3>
+<label>Tu nombre completo *<input name="firmante" required maxlength="120" value="Cliente de ejemplo B"></label>
+<p class="etq">Firma con el dedo o con el mouse *</p>
+<canvas class="pad" width="700" height="220"></canvas><input type="hidden" name="firma">
+<button class="enlace" type="button" data-limpiar>Borrar firma</button>
+<label class="check"><input type="checkbox" name="acepto" value="1" required>
+He leído la proforma, acepto su contenido y acepto firmar electrónicamente.</label>
+<button class="btn" type="submit">Aceptar y firmar</button></form></main></div><div id="ya-firmado" hidden><main class="cont angosto doc"><a class="marca" href="/">VR2 Rentas</a><article class="hoja">
+<header><div><h2>Proforma P-0001</h2><p>VR2 Rentas · Kansas City y alrededores · Tel. (913) 704-2031</p></div>
+<span class="estado e-firmada">Firmada</span></header>
+<dl class="datos"><div><dt>Cliente</dt><dd>Cliente de ejemplo B</dd></div><div><dt>Teléfono</dt><dd>(913) 555-0102</dd></div>
+<div><dt>Servicio</dt><dd>Retiro de basura</dd></div><div><dt>Fecha</dt><dd>06/12/2026</dd></div></dl>
+<div class="detalle"><h4>Detalle</h4><p>Retirar los escombros de una remodelación de baño, un sofá y un colchón. Todo está en el garaje.</p><p>Lugar: Overland Park, KS</p></div>
+<table class="partidas"><thead><tr><th>Concepto</th><th>Monto (USD)</th></tr></thead><tbody><tr><td>Retiro de escombros de remodelación de baño</td><td>$280</td></tr><tr><td>Retiro de sofá y colchón</td><td>$90</td></tr><tr><td>Tarifa de disposición</td><td>$45</td></tr></tbody>
+<tfoot><tr><td>Total</td><td>$415</td></tr></tfoot></table>
+<div class="texto"><p>Esta proforma es válida por 7 días a partir de su fecha de emisión.</p><p>Los montos están en dólares (USD).</p><p>Al aceptar y firmar esta proforma confirmas que estás de acuerdo con el detalle y el monto. Después recibirás el contrato, con estos mismos datos, para firmarlo también.</p><p>Si algo no está correcto, usa &quot;Pedir cambios&quot; antes de firmar.</p></div><div class="firmas"><div class="firma-caja"><img src="data:," alt="Firma del cliente">
+<p><b>Cliente de ejemplo B</b><br>Firmado electrónicamente el 06/12/2026 12:05 PM (hora central)</p></div></div>
+<p class="huella">Registro de firma — IP: (IP del cliente) · Huella del documento (SHA-256): (huella SHA-256 del documento)</p></article><div class="aviso ok">Documento firmado. Te enviaremos el contrato para firmarlo.</div><button class="btn borde" type="button" data-imprimir>Imprimir o guardar en PDF</button></main></div></section><section class="vista panel" data-vista="solicitudes" hidden><header class="pnav"><a class="marca" href="/admin">VR2 Rentas · Panel</a>
+<nav><a href="/admin">Solicitudes</a><a href="/admin/documentos">Documentos</a><a href="/admin/vehiculos">Vehículos</a>
+<a href="/admin/ajustes">Ajustes</a><a href="/" target="_blank">Ver página</a></nav>
+<form method="post" action="/admin/salir"><input type="hidden" name="csrf" value="demo"><button class="enlace" type="submit">Salir</button></form></header><main class="pmain"><h1>Solicitudes</h1><div class="chips"><a class="chip on" href="/admin">Todas</a><a class="chip" href="/admin?estado=nueva">Nueva</a><a class="chip" href="/admin?estado=aprobada">Aprobada</a><a class="chip" href="/admin?estado=rechazada">Rechazada</a><a class="chip" href="/admin?estado=cotizada">Con documento</a><a class="chip" href="/admin?estado=cerrada">Cerrada</a></div>
+<table class="tabla"><thead><tr><th>N.º</th><th>Fecha</th><th>Servicio</th><th>Cliente</th><th>Teléfono</th><th>Estado</th></tr></thead>
+<tbody><tr><td><a href="/admin/solicitud/3">S-3</a></td><td>06/12/2026</td><td>Renta de la máquina</td>
+<td>Cliente de ejemplo C</td><td>(913) 555-0103</td><td><span class="estado e-nueva">Nueva</span></td></tr><tr><td><a href="/admin/solicitud/2">S-2</a></td><td>05/12/2026</td><td>Retiro de basura</td>
+<td>Cliente de ejemplo B</td><td>(913) 555-0102</td><td><span class="estado e-cotizada">Con documento</span></td></tr><tr><td><a href="/admin/solicitud/1">S-1</a></td><td>04/12/2026</td><td>Renta de carro</td>
+<td>Cliente de ejemplo A</td><td>(913) 555-0101</td><td><span class="estado e-aprobada">Aprobada</span></td></tr></tbody></table></main></section><section class="vista panel" data-vista="solicitud" hidden><header class="pnav"><a class="marca" href="/admin">VR2 Rentas · Panel</a>
+<nav><a href="/admin">Solicitudes</a><a href="/admin/documentos">Documentos</a><a href="/admin/vehiculos">Vehículos</a>
+<a href="/admin/ajustes">Ajustes</a><a href="/" target="_blank">Ver página</a></nav>
+<form method="post" action="/admin/salir"><input type="hidden" name="csrf" value="demo"><button class="enlace" type="submit">Salir</button></form></header><main class="pmain"><p><a href="/admin">← Solicitudes</a></p>
+<h1>Solicitud S-2 · Retiro de basura <span class="estado e-cotizada">Con documento</span></h1>
+<dl class="datos caja"><div><dt>Cliente</dt><dd>Cliente de ejemplo B</dd></div>
+<div><dt>Teléfono</dt><dd>(913) 555-0102 · <a href="https://wa.me/19135550102?text=" target="_blank" rel="noopener">WhatsApp</a></dd></div>
+<div><dt>Correo</dt><dd>—</dd></div><div><dt>Recibida</dt><dd>05/12/2026 02:30 PM (hora central)</dd></div><div><dt>Dirección o zona</dt><dd>Overland Park, KS</dd></div><div><dt>Descripción del trabajo</dt><dd>Retirar los escombros de una remodelación de baño, un sofá y un colchón. Todo está en el garaje.</dd></div></dl>
+<div class="fila"><form method="post" action="/admin/solicitud/2/documento"><input type="hidden" name="csrf" value="demo">
+<button class="btn" name="clase" value="proforma">Crear proforma</button>
+<button class="btn borde" name="clase" value="contrato">Crear contrato directo</button></form></div>
+<h2>Documentos de esta solicitud</h2>
+<table class="tabla"><tbody><tr><td><a href="/admin/doc/1">P-0001</a></td><td>Proforma</td><td>Cliente de ejemplo B</td><td>Retiro de basura</td>
+<td>$415</td><td><span class="estado e-enviada">Enviada al cliente</span></td></tr></tbody></table>
+<form class="caja" method="post" action="/admin/solicitud/2/notas"><input type="hidden" name="csrf" value="demo">
+<label>Notas internas (el cliente no las ve)<textarea name="notas" rows="3" maxlength="3000"></textarea></label>
+<button class="btn borde" type="submit">Guardar notas</button></form></main></section><section class="vista panel" data-vista="documento" hidden><header class="pnav"><a class="marca" href="/admin">VR2 Rentas · Panel</a>
+<nav><a href="/admin">Solicitudes</a><a href="/admin/documentos">Documentos</a><a href="/admin/vehiculos">Vehículos</a>
+<a href="/admin/ajustes">Ajustes</a><a href="/" target="_blank">Ver página</a></nav>
+<form method="post" action="/admin/salir"><input type="hidden" name="csrf" value="demo"><button class="enlace" type="submit">Salir</button></form></header><main class="pmain"><p><a href="/admin/solicitud/2">← Solicitud S-2</a></p><h1>Proforma P-0001 <span class="estado e-enviada">Enviada al cliente</span></h1><div class="caja"><h3>Enlace para el cliente</h3>
+<input class="copiable" readonly value="https://tu-dominio.com/d/enlace-privado-del-cliente">
+<div class="fila"><button class="btn borde" type="button" data-copiar="https://tu-dominio.com/d/enlace-privado-del-cliente">Copiar enlace</button>
+<a class="btn" href="https://wa.me/19135550102?text=Hola%20Cliente%20de%20ejemplo%20B%2C%20aqu%C3%AD%20est%C3%A1%20tu%20proforma%20de%20VR2%20Rentas%20para%20revisar%20y%20firmar%3A%20https%3A//tu-dominio.com/d/enlace-privado-del-cliente" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+<a class="btn borde" href="sms:+19135550102?&amp;body=Hola%20Cliente%20de%20ejemplo%20B%2C%20aqu%C3%AD%20est%C3%A1%20tu%20proforma%20de%20VR2%20Rentas%20para%20revisar%20y%20firmar%3A%20https%3A//tu-dominio.com/d/enlace-privado-del-cliente">Enviar por mensaje de texto</a>
+<a class="btn borde" href="mailto:?subject=Proforma%20P-0001%20%E2%80%94%20VR2%20Rentas&amp;body=Hola%20Cliente%20de%20ejemplo%20B%2C%20aqu%C3%AD%20est%C3%A1%20tu%20proforma%20de%20VR2%20Rentas%20para%20revisar%20y%20firmar%3A%20https%3A//tu-dominio.com/d/enlace-privado-del-cliente">Enviar por correo</a>
+<a class="btn borde" href="https://tu-dominio.com/d/enlace-privado-del-cliente" target="_blank">Ver como cliente</a></div></div>
+<form class="caja" method="post" action="/admin/doc/1/guardar"><input type="hidden" name="csrf" value="demo">
+<div class="rejilla">
+  <label>Cliente *<input name="cliente" required maxlength="120" value="Cliente de ejemplo B"></label>
+  <label>Teléfono<input name="telefono" maxlength="30" value="(913) 555-0102"></label>
+  <label>Correo<input name="correo" type="email" maxlength="120" value=""></label>
+  <label>Servicio<select name="servicio"><option value="carro">Renta de carro</option><option value="basura" selected>Retiro de basura</option><option value="maquina">Renta de la máquina</option></select></label>
+</div>
+<label>Detalle del trabajo o de la renta<textarea name="detalle" rows="3" maxlength="3000">Retirar los escombros de una remodelación de baño, un sofá y un colchón. Todo está en el garaje.
+Lugar: Overland Park, KS</textarea></label>
+<p class="etq">Conceptos y montos</p>
+<table class="partidas-ed" data-partidas><tbody><tr><td><input name="p_desc" maxlength="300" value="Retiro de escombros de remodelación de baño"></td>
+<td><input name="p_monto" type="number" step="0.01" min="0" value="280"></td>
+<td><button class="enlace" type="button" data-quitar>Quitar</button></td></tr><tr><td><input name="p_desc" maxlength="300" value="Retiro de sofá y colchón"></td>
+<td><input name="p_monto" type="number" step="0.01" min="0" value="90"></td>
+<td><button class="enlace" type="button" data-quitar>Quitar</button></td></tr><tr><td><input name="p_desc" maxlength="300" value="Tarifa de disposición"></td>
+<td><input name="p_monto" type="number" step="0.01" min="0" value="45"></td>
+<td><button class="enlace" type="button" data-quitar>Quitar</button></td></tr></tbody></table>
+<div class="fila entre"><button class="enlace" type="button" data-agregar>+ Agregar concepto</button>
+<p class="total">Total: <b data-total>$415</b></p></div>
+<label>Condiciones de la proforma<textarea name="texto" rows="6" maxlength="20000">Esta proforma es válida por 7 días a partir de su fecha de emisión.
+Los montos están en dólares (USD).
+Al aceptar y firmar esta proforma confirmas que estás de acuerdo con el detalle y el monto. Después recibirás el contrato, con estos mismos datos, para firmarlo también.
+Si algo no está correcto, usa &quot;Pedir cambios&quot; antes de firmar.</textarea></label>
+<div class="fila">
+  <button class="btn borde" name="accion" value="guardar">Guardar borrador</button>
+  <button class="btn" name="accion" value="enviar">Guardar y volver a enviar</button>
+</div></form>
+<form method="post" action="/admin/doc/1/anular"><input type="hidden" name="csrf" value="demo">
+<button class="enlace peligro" type="submit" data-confirm="¿Anular este documento? El cliente ya no podrá firmarlo.">Anular documento</button></form>
+</main></section>
+<script>// VR2 Rentas — firma, conceptos de la proforma, fotos y pequeños ayudantes.
+(function () {
+  'use strict';
+
+  // --- Firma dibujada ---
+  document.querySelectorAll('canvas.pad').forEach(function (lienzo) {
+    var ctx = lienzo.getContext('2d');
+    var oculto = lienzo.nextElementSibling;
+    var dibujando = false, hayTrazo = false;
+    ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+
+    function punto(ev) {
+      var r = lienzo.getBoundingClientRect();
+      return { x: (ev.clientX - r.left) * lienzo.width / r.width, y: (ev.clientY - r.top) * lienzo.height / r.height };
+    }
+    lienzo.addEventListener('pointerdown', function (ev) {
+      dibujando = true; lienzo.setPointerCapture(ev.pointerId);
+      var p = punto(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y); ev.preventDefault();
+    });
+    lienzo.addEventListener('pointermove', function (ev) {
+      if (!dibujando) return;
+      var p = punto(ev); ctx.lineTo(p.x, p.y); ctx.stroke(); hayTrazo = true; ev.preventDefault();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) {
+      lienzo.addEventListener(n, function () { dibujando = false; if (hayTrazo) oculto.value = lienzo.toDataURL('image/png'); });
+    });
+    var limpiar = lienzo.parentElement.querySelector('[data-limpiar]');
+    if (limpiar) limpiar.addEventListener('click', function () {
+      ctx.clearRect(0, 0, lienzo.width, lienzo.height); hayTrazo = false; oculto.value = '';
+    });
+    var form = lienzo.closest('form');
+    if (form && !oculto.hasAttribute('data-opcional')) form.addEventListener('submit', function (ev) {
+      if (!oculto.value) { ev.preventDefault(); alert('Dibuja tu firma en el recuadro antes de continuar.'); }
+    });
+  });
+
+  // --- Conceptos y total de la proforma ---
+  var tabla = document.querySelector('[data-partidas]');
+  if (tabla) {
+    var total = document.querySelector('[data-total]');
+    var sumar = function () {
+      var s = 0;
+      tabla.querySelectorAll('input[name=p_monto]').forEach(function (i) { s += parseFloat(i.value) || 0; });
+      total.textContent = '$' + s.toLocaleString('en-US', { minimumFractionDigits: s % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    };
+    tabla.addEventListener('input', sumar);
+    tabla.addEventListener('click', function (ev) {
+      if (!ev.target.matches('[data-quitar]')) return;
+      var filas = tabla.querySelectorAll('tr');
+      if (filas.length > 1) ev.target.closest('tr').remove();
+      else filas[0].querySelectorAll('input').forEach(function (i) { i.value = ''; });
+      sumar();
+    });
+    document.querySelector('[data-agregar]').addEventListener('click', function () {
+      var nueva = tabla.querySelector('tr').cloneNode(true);
+      nueva.querySelectorAll('input').forEach(function (i) { i.value = ''; });
+      tabla.querySelector('tbody').appendChild(nueva);
+    });
+  }
+
+  // --- Fotos: se reducen en el navegador y se envían como JPEG ---
+  document.querySelectorAll('input[data-foto]').forEach(function (entrada) {
+    entrada.addEventListener('change', function () {
+      var archivo = entrada.files[0], oculto = entrada.nextElementSibling;
+      if (!archivo) return;
+      var img = new Image();
+      img.onload = function () {
+        var escala = Math.min(1, 1400 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * escala); c.height = Math.round(img.height * escala);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(img, 0, 0, c.width, c.height);
+        oculto.value = c.toDataURL('image/jpeg', 0.82);
+        URL.revokeObjectURL(img.src);
+      };
+      img.src = URL.createObjectURL(archivo);
+    });
+  });
+
+  // --- Ayudantes ---
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-confirm],[data-copiar],[data-imprimir],[data-servicio]');
+    if (!t) return;
+    if (t.hasAttribute('data-confirm') && !confirm(t.getAttribute('data-confirm'))) ev.preventDefault();
+    if (t.hasAttribute('data-imprimir')) window.print();
+    if (t.hasAttribute('data-copiar')) {
+      navigator.clipboard.writeText(t.getAttribute('data-copiar')).then(function () { t.textContent = 'Enlace copiado'; });
+    }
+    if (t.hasAttribute('data-servicio')) {
+      var sel = document.getElementById('tipo-cot');
+      if (sel) sel.value = t.getAttribute('data-servicio');
+    }
+  });
+  var aviso = document.getElementById('aviso');
+  if (aviso) aviso.scrollIntoView({ block: 'center' });
+})();
+</script><script>
+(function () {
+  var vistas = document.querySelectorAll('[data-vista]'), botones = document.querySelectorAll('[data-ver]'), aviso;
+  function ver(id) {
+    vistas.forEach(function (v) { v.hidden = v.getAttribute('data-vista') !== id; });
+    botones.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-ver') === id); });
+    window.scrollTo(0, 0);
+  }
+  function avisar(texto) {
+    if (aviso) aviso.remove();
+    aviso = document.createElement('div'); aviso.className = 'demo-aviso'; aviso.textContent = texto;
+    document.body.appendChild(aviso);
+    setTimeout(function () { if (aviso) { aviso.remove(); aviso = null; } }, 3500);
+  }
+  botones.forEach(function (b) { b.addEventListener('click', function () { ver(b.getAttribute('data-ver')); }); });
+  document.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = ev.target;
+    if (f.hasAttribute('data-firma-form')) {
+      var firma = f.querySelector('input[name=firma]').value;
+      if (!firma) { avisar('Dibuja tu firma en el recuadro blanco.'); return; }
+      var hecho = document.getElementById('ya-firmado');
+      hecho.querySelector('.firma-caja img').src = firma;
+      hecho.querySelector('.firma-caja b').textContent = f.querySelector('input[name=firmante]').value;
+      document.getElementById('por-firmar').hidden = true; hecho.hidden = false; window.scrollTo(0, 0);
+      avisar('Así queda la proforma firmada. En el sistema real se guarda con fecha, hora e IP.');
+      return;
+    }
+    avisar('Demostración: en el sistema real este formulario se guarda y aparece en el panel.');
+  }, true);
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (h.charAt(0) === '#' || /^https?:\/\/(wa\.me|vr2service)/.test(h)) return;
+    ev.preventDefault();
+    if (h === '/') ver('publica');
+    else if (/^\/admin\/solicitud\//.test(h)) ver('solicitud');
+    else if (/^\/admin\/doc\//.test(h)) ver('documento');
+    else if (/^\/admin(\?|$)/.test(h)) ver('solicitudes');
+    else if (/\/d\//.test(h)) ver('cliente');
+    else avisar('Demostración: esta parte solo funciona en el sistema real.');
+  });
+  ver('publica');
+})();
+</script></body></html>
